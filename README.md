@@ -26,9 +26,16 @@ Responses when the keys cannot be used:
 * The check endpoints answer `422` for a secret that does not decrypt, `503` in encrypt-only mode, and `500` when the keys cannot be loaded.
 * `/readyz` answers `503` while the configured keys cannot be loaded, and in encrypt-only mode also while they cannot encrypt. With private keys, keys that can decrypt but not encrypt (two private keys and no public key, as during a rotation) keep the service ready: the check endpoints still work and only the encrypt endpoints answer `500`. `/healthz` only reports that the process runs.
 
-## Quickstart
+## Documentation
 
-One can run this webservice using the provided container image.
+- [Overview](docs/overview/index.md)
+- [Administrator guide](docs/administrators-guide/index.md): configuration, keys and deployment
+- [User guide](docs/user-guide/index.md): API and examples
+- [Developer guide](docs/development-guide/index.md): local development and documentation
+- [About](docs/about/index.md)
+
+For a local cluster and a first request, see the [local development guide](DEVELOPMENT.md).
+The [Paas operator documentation](https://belastingdienst.github.io/opr-paas/) explains the operator and its secret management.
 
 ## Contributing
 
