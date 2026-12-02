@@ -1,0 +1,31 @@
+site_name: opr-paas-webservice
+site_url: https://belastingdienst.github.io/opr-paas-webservice/
+repo_name: opr-paas-webservice
+repo_url: https://github.com/belastingdienst/opr-paas-webservice
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  language: en
+  features:
+    - content.action.edit
+    - navigation.tabs
+    - navigation.top
+    - toc.follow
+extra:
+  version:
+    provider: mike
+    alias: true
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+nav:
+  - Overview: overview/index.md
+  - Administrator Guide: administrators-guide/index.md
+  - User Guide: user-guide/index.md
+  - Developer Guide: development-guide/index.md
+  - About: about/index.md
