@@ -16,8 +16,8 @@ Key file changes are watched and cached cryptographic objects are refreshed. Dur
 | `PAAS_PUBLIC_KEY_PATH` | empty | Path to the public key file. Required in encrypt-only mode. |
 | `PAAS_PRIVATE_KEYS_PATH` | `/secrets/paas/privateKeys` | Private key file or directory; ignored in encrypt-only mode. |
 | `PAAS_ENCRYPT_ONLY` | `false` | Set to `true` to disable private-key use and checks. |
-| `PAAS_ENDPOINT` | `:8080` | Listen address; a hostname without a port uses port 8080. |
-| `PAAS_WS_ALLOWED_ORIGINS` | empty | Comma-separated CORS origins, or `*` to allow all origins. Configure the actual browser origins when needed. |
+| `PAAS_ENDPOINT` | unset (listens on `:8080`) | Listen address as `hostname` or `hostname:port`. A hostname without a port uses 8080. An explicitly configured port-only value (such as `:9090`) or an IP address with a port is rejected at startup. |
+| `PAAS_WS_ALLOWED_ORIGINS` | none (required) | Comma-separated CORS origins, or `*` to allow all origins. The service fails to start if this is empty or unset. Configure the actual browser origins as appropriate. |
 | `PAAS_DEBUG` | empty | Any non-empty value enables debug logging. |
 | `PAAS_DEBUG_COMPONENTS` | empty | Comma-separated debug components: `runtime`, `router`, `encrypt`, `check_paas`. |
 
